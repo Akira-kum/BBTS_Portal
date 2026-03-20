@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscar Produto - Portal de Licitações</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a4b8e 0%, #2c5aa0 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .header {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 30px;
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header h1 {
+      color: #333;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 18px;
+    }
+
+    .voltar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 12px 24px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .voltar:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(-5px);
+    }
+
+    .search-box {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      margin-bottom: 30px;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 18px 24px;
+      border: 2px solid #e0e0e0;
+      border-radius: 15px;
+      font-size: 18px;
+      transition: all 0.3s;
+      background-color: #f9f9f9;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #1a4b8e;
+      background-color: white;
+      box-shadow: 0 0 0 4px rgba(26, 75, 142, 0.1);
+    }
+
+    .btn-search {
+      padding: 18px 40px;
+      background: linear-gradient(135deg, #1a4b8e 0%, #2c5aa0 100%);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-search:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(26, 75, 142, 0.4);
+    }
+
+    .btn-search:active {
+      transform: translateY(0);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+      padding-top: 25px;
+      border-top: 2px solid #f0f0f0;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-group label {
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.3s;
+      background-color: #f9f9f9;
+    }
+
+    .filter-group select:focus,
+    .filter-group input:focus {
+      outline: none;
+      border-color: #1a4b8e;
+      background-color: white;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      color: #1a4b8e;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p {
+      color: #666;
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    .card strong {
+      color: #333;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .badge.disponivel {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .badge.indisponivel {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .info-message {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      animation: slideUp 0.5s ease-out;
+    }
+
+    .info-message i {
+      font-size: 4rem;
+      color: #1a4b8e;
+      margin-bottom: 20px;
+    }
+
+    .info-message h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .info-message p {
+      color: #666;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .search-form {
+        flex-direction: column;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <a href="/" class="voltar">
+      <i class="fas fa-arrow-left"></i> Voltar para página inicial
+    </a>
+
+    <div class="header">
+      <h1><i class="fas fa-box"></i> Buscar Produto</h1>
+      <p>Encontre produtos para suas licitações</p>
+    </div>
+
+    <div class="search-box">
+      <form id="form-buscar-produto" class="search-form">
+        <input 
+          type="text" 
+          id="produto-busca" 
+          class="search-input" 
+          placeholder="Digite o nome do produto, código ou categoria..."
+          required
+        >
+        <button type="submit" class="btn-search">
+          <i class="fas fa-search"></i> Buscar
+        </button>
+      </form>        
+
+    <div id="resultado-produto" class="results">
+      <div class="info-message" style="grid-column: 1 / -1;">
+        <i class="fas fa-search"></i>
+        <h2>Busca Inteligente de Produtos</h2>
+        <p>Digite o nome do produto que deseja pesquisar no KaBuM</p>
+        <p style="margin-top: 15px; font-size: 14px; color: #999;">
+          <i class="fas fa-robot"></i> Sistema de scraping automatizado em tempo real
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script externo para gerenciar busca de produtos -->
+  <script src="/static/buscar-produto.js"></script>
+</body>
+
+</html>

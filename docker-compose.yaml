@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # Serviço da Aplicação Web
+  web:
+    build: .
+    command: python -m flask run --host=0.0.0.0 --port=5001
+    ports:
+      - "5001:5001"
+    depends_on:
+      - db
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_DATABASE=cadastro
+      - API_KEY=${API_KEY} # Pega do seu .env local
+    networks:
+      - bbts-network
+
+  # Serviço do Banco de Dados
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cadastro
+    ports:
+      - "3307:3306" # Mapeado na 3307 para não conflitar se você tiver MySQL local
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # O script abaixo roda automaticamente na primeira vez que o banco é criado
+      - ./database:/docker-entrypoint-initdb.d:ro
+    networks:
+      - bbts-network
+
+volumes:
+  mysql_data:
+
+networks:
+  bbts-network:
+    driver: bridge
